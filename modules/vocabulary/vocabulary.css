@@ -1,0 +1,38 @@
+.vocab-page { background:#fff; padding:28px; border:1px solid #e5e5e5; border-radius:8px; }
+.vocab-heading { display:flex; justify-content:space-between; align-items:center; gap:16px; }
+.vocab-heading h2 { margin:0 0 8px; color:#31558c; }
+.vocab-heading p { margin:0 0 20px; color:#777; }
+.vocab-count { color:#777; font-size:14px; }
+.vocab-toolbar { display:flex; gap:10px; margin:12px 0 22px; }
+.vocab-toolbar input { flex:1; }
+.vocab-toolbar input,.vocab-toolbar select,.form-grid input,.form-grid select {
+  min-width:0; width:100%; padding:11px; border:1px solid #d8dce5; border-radius:5px; background:#fff;
+}
+.vocab-form { padding:20px; background:#f7f9fc; border:1px solid #e3e8f0; border-radius:7px; }
+.vocab-form h3 { margin:0 0 16px; font-size:17px; }
+.form-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; }
+.form-grid label { display:flex; flex-direction:column; gap:6px; font-size:14px; color:#555; }
+.form-grid .wide { grid-column:1/-1; }
+.form-actions { display:flex; gap:8px; margin-top:16px; }
+.vocab-page button { padding:9px 15px; border:1px solid #cbd5e4; border-radius:5px; background:#fff; color:#31558c; cursor:pointer; }
+.vocab-page button:hover { background:#eaf0fa; }
+.form-actions button:first-child { background:#31558c; color:white; border-color:#31558c; }
+.vocab-list { margin-top:22px; }
+.word-card { padding:16px 4px; border-bottom:1px solid #e8e8e8; }
+.word-top { display:flex; justify-content:space-between; gap:12px; }
+.word-name { font-size:20px; font-weight:bold; color:#31558c; }
+.word-meta { color:#777; font-size:13px; margin-left:8px; }
+.word-meaning { margin-top:6px; }
+.word-example { margin-top:7px; color:#555; font-size:14px; }
+.word-translation { color:#888; font-size:13px; margin-top:3px; }
+.word-actions { display:flex; gap:6px; flex-shrink:0; }
+.word-actions button { padding:5px 9px; font-size:13px; }
+.vocab-data-actions { display:flex; gap:8px; margin-top:20px; }
+.vocab-empty { padding:24px 0; color:#888; text-align:center; }
+@media(max-width:650px) {
+  .vocab-page { padding:18px; }
+  .vocab-toolbar,.vocab-heading { align-items:stretch; flex-direction:column; }
+  .form-grid { grid-template-columns:1fr; }
+  .form-grid .wide { grid-column:auto; }
+  .word-top { flex-direction:column; }
+}

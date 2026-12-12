@@ -1,0 +1,68 @@
+.daily-page {
+  padding:28px;
+  background:#fff;
+  border:1px solid #e5e5e5;
+  border-radius:8px;
+}
+.daily-page h2 { margin-top:0; color:#31558c; }
+.daily-page > p { color:#777; }
+.daily-toolbar {
+  display:flex;
+  justify-content:space-between;
+  margin:22px 0 12px;
+  color:#777;
+  font-size:14px;
+}
+.daily-card {
+  min-height:270px;
+  padding:30px 20px;
+  border:1px solid #e3e8f0;
+  border-radius:8px;
+  background:#f7f9fc;
+}
+.daily-word {
+  color:#31558c;
+  font-size:32px;
+  font-weight:bold;
+}
+.daily-ipa { margin:8px 0; color:#777; }
+.daily-pos { color:#777; font-size:14px; }
+.daily-meaning { margin:20px 0; font-size:21px; }
+.daily-example { margin-top:18px; line-height:1.7; }
+.daily-translation { color:#777; font-size:14px; }
+.daily-controls {
+  display:flex;
+  flex-wrap:wrap;
+  gap:9px;
+  margin-top:18px;
+}
+.daily-page button {
+  padding:10px 16px;
+  border:1px solid #ccd5e5;
+  border-radius:5px;
+  background:#fff;
+  color:#31558c;
+  cursor:pointer;
+}
+.daily-page button:hover { background:#e8edf8; }
+.daily-page #dailyLearned {
+  background:#31558c;
+  color:#fff;
+}
+.daily-message { min-height:22px; color:#54805b; }
+@media(max-width:600px) {
+  .daily-page { padding:18px; }
+  .daily-card { padding:22px 16px; }
+  .daily-word { font-size:28px; }
+}
+
+.daily-page #dailyNextGroup {
+  background:#31558c;
+  color:#fff;
+  border-color:#31558c;
+  font-weight:bold;
+}
+
+.daily-page #dailyNextGroup:hover {
+  background:#24436f;
+}

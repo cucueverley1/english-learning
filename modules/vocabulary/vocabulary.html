@@ -1,0 +1,57 @@
+<section class="vocab-page">
+  <div class="vocab-heading">
+    <div>
+      <h2>單字庫</h2>
+      <p>查詢內建單字，或加入自己的單字。</p>
+    </div>
+    <div class="vocab-count" id="vocabCount"></div>
+  </div>
+
+  <div class="vocab-toolbar">
+    <input id="vocabSearch" type="search" placeholder="搜尋英文或中文">
+    <select id="vocabLevel">
+      <option value="all">全部程度</option>
+      <option value="elementary">國小</option>
+      <option value="junior">國中</option>
+      <option value="senior">高中</option>
+      <option value="custom">自訂單字</option>
+    </select>
+    <select id="vocabSort">
+      <option value="level">程度排序（預設）</option>
+      <option value="alpha">字母 A–Z</option>
+      <option value="reverse">字母 Z–A</option>
+      <option value="core">核心基礎字優先</option>
+      <option value="pos">依詞性排列</option>
+    </select>
+  </div>
+
+  <form id="vocabForm" class="vocab-form">
+    <h3 id="formTitle">新增自己的單字</h3>
+    <div class="form-grid">
+      <label>英文單字<input name="word" required placeholder="例如：wonderful"></label>
+      <label>音標<input name="ipa" placeholder="/ˈwʌn.dər.fəl/"></label>
+      <label>詞性<input name="pos" placeholder="adj."></label>
+      <label>中文意思<input name="meaning" required placeholder="精彩的；極好的"></label>
+      <label>程度
+        <select name="level">
+          <option value="elementary">國小</option>
+          <option value="junior">國中</option>
+          <option value="senior">高中</option>
+        </select>
+      </label>
+      <label>英文例句<input name="example" placeholder="This is wonderful."></label>
+      <label class="wide">例句翻譯<input name="translation" placeholder="這真是太棒了。"></label>
+    </div>
+    <div class="form-actions">
+      <button type="submit" id="saveWord">新增單字</button>
+      <button type="button" id="cancelEdit" hidden>取消修改</button>
+    </div>
+  </form>
+
+  <div class="vocab-list" id="vocabList"></div>
+  <div class="vocab-data-actions">
+    <button type="button" id="exportWords">匯出自訂單字</button>
+    <button type="button" id="importWords">匯入自訂單字</button>
+    <input type="file" id="importFile" accept=".json,application/json" hidden>
+  </div>
+</section>
