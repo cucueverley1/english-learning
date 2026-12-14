@@ -3,17 +3,20 @@ export function init(container) {
   const dateEl = container.querySelector("#dailyDate");
   const positionEl = container.querySelector("#dailyPosition");
   const messageEl = container.querySelector("#dailyMessage");
+  const levelSelect = container.querySelector("#dailyLevel");
 
   const WORDS_URL = new URL("../../data/vocabulary.json", import.meta.url);
   const CUSTOM_KEY = "english-learning-custom-vocabulary";
   const HISTORY_KEY = "english-learning-study-history";
   const SELECTION_KEY = "english-learning-daily-selection";
+  const LEVEL_KEY = "english-learning-daily-level";
   const GROUP_SIZE = 15;
 
   let words = [];
   let dailyWords = [];
   let index = 0;
   let selection = null;
+  let currentLevel = localStorage.getItem(LEVEL_KEY) || "all";
 
   const today = new Date().toLocaleDateString("sv-SE");
 
@@ -39,14 +42,54 @@ export function init(container) {
     return result;
   }
 
+  function selectionKey() {
+    return `${SELECTION_KEY}-${currentLevel}`;
+  }
+
   function saveSelection() {
-    localStorage.setItem(SELECTION_KEY, JSON.stringify(selection));
+    localStorage.setItem(selectionKey(), JSON.stringify(selection));
+  }
+
+  function filteredWords() {
+    return currentLevel === "all"
+      ? words
+      : words.filter(w => String(w.level || "").trim() === currentLevel);
+  }
+
+  function populateLevelOptions() {
+    const levelNames = {
+      elementary: "國小",
+      junior: "國中",
+      senior: "高中"
+    };
+
+    const levels = [...new Set(
+      words
+        .map(w => String(w.level || "").trim())
+        .filter(Boolean)
+    )].sort();
+
+    levelSelect.innerHTML = '<option value="all">全部程度</option>';
+
+    levels.forEach(level => {
+      const option = document.createElement("option");
+      option.value = level;
+      option.textContent = levelNames[level] || level;
+      levelSelect.appendChild(option);
+    });
+
+    if (currentLevel !== "all" && !levels.includes(currentLevel)) {
+      currentLevel = "all";
+      localStorage.setItem(LEVEL_KEY, "all");
+    }
+
+    levelSelect.value = currentLevel;
   }
 
   function createSelection() {
     selection = {
       date: today,
-      order: shuffle(words.map(getWordKey)),
+      order: shuffle(filteredWords().map(getWordKey)),
       offset: 0
     };
     saveSelection();
@@ -81,12 +124,22 @@ export function init(container) {
 
     card.innerHTML = `
       <div class="daily-word">
+        <div class="daily-word-header">
+          <div class="daily-word-info">
         <h3>
           <button type="button" class="speak-inline" data-speak="word">🔊</button>
           ${escapeHTML(item.word)}
         </h3>
         <p>${escapeHTML(item.ipa || "")}　${escapeHTML(item.pos || "")}</p>
         <p class="daily-meaning">${escapeHTML(item.meaning || "")}</p>
+          </div>
+          <img
+            class="daily-word-image"
+            src="/images/vocabulary/${encodeURIComponent(String(item.word).toLowerCase().replace(/[^a-z0-9'-]+/g, "_"))}.jpg"
+            alt="${escapeHTML(item.word)}"
+            onerror="this.hidden=true"
+          >
+        </div>
       </div>
       <div class="daily-example">
         <p>
@@ -104,7 +157,7 @@ export function init(container) {
   }
 
   function updateGroup() {
-    const map = new Map(words.map(w => [getWordKey(w), w]));
+    const map = new Map(filteredWords().map(w => [getWordKey(w), w]));
 
     dailyWords = selection.order
       .slice(selection.offset, selection.offset + GROUP_SIZE)
@@ -118,7 +171,7 @@ export function init(container) {
 
   function loadSelection() {
     try {
-      const saved = JSON.parse(localStorage.getItem(SELECTION_KEY) || "null");
+      const saved = JSON.parse(localStorage.getItem(selectionKey()) || "null");
 
       if (saved?.date === today &&
           Array.isArray(saved.order) &&
@@ -183,6 +236,15 @@ export function init(container) {
     }
   });
 
+  levelSelect.value = currentLevel;
+
+  levelSelect.addEventListener("change", () => {
+    currentLevel = levelSelect.value;
+    localStorage.setItem(LEVEL_KEY, currentLevel);
+    loadSelection();
+    messageEl.textContent = "已切換學習程度。";
+  });
+
   async function loadWords() {
     try {
       const response = await fetch(WORDS_URL);
@@ -192,6 +254,7 @@ export function init(container) {
       const custom = JSON.parse(localStorage.getItem(CUSTOM_KEY) || "[]");
 
       words = [...builtIn, ...custom];
+      populateLevelOptions();
 
       if (!words.length) {
         card.innerHTML = "<p>單字庫目前沒有可學習的單字。</p>";

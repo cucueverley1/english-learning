@@ -103,6 +103,11 @@ export async function init(container) {
         <div class="word-top">
           <div>
             <span class="word-name">${escapeHtml(word.word)}</span>
+            <img class="word-image"
+              src="/images/vocabulary/${encodeURIComponent(String(word.word).toLowerCase())}.jpg"
+              alt="${escapeHtml(word.word)}"
+              loading="lazy"
+              onerror="this.hidden=true">
             <span class="word-meta">${escapeHtml(word.ipa)}　${escapeHtml(word.pos)}</span>
             <div class="word-meaning">${escapeHtml(word.meaning)}</div>
             ${word.example ? `<div class="word-example">${escapeHtml(word.example)}</div>` : ""}
