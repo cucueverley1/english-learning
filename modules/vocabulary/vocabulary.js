@@ -104,7 +104,7 @@ export async function init(container) {
           <div>
             <span class="word-name">${escapeHtml(word.word)}</span>
             <img class="word-image"
-              src="/images/vocabulary/${encodeURIComponent(String(word.word).toLowerCase())}.jpg"
+              src="${new URL("../../images/vocabulary/" + encodeURIComponent(String(word.word).toLowerCase().replace(/[^a-z0-9'-]+/g, "_")) + ".jpg", import.meta.url).href}"
               alt="${escapeHtml(word.word)}"
               loading="lazy"
               onerror="this.hidden=true">

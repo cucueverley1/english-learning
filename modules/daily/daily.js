@@ -135,7 +135,7 @@ export function init(container) {
           </div>
           <img
             class="daily-word-image"
-            src="/images/vocabulary/${encodeURIComponent(String(item.word).toLowerCase().replace(/[^a-z0-9'-]+/g, "_"))}.jpg"
+            src="${new URL("../../images/vocabulary/" + encodeURIComponent(String(item.word).toLowerCase().replace(/[^a-z0-9'-]+/g, "_")) + ".jpg", import.meta.url).href}"
             alt="${escapeHTML(item.word)}"
             onerror="this.hidden=true"
           >
